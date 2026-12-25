@@ -1,0 +1,73 @@
+{
+  "schema": "nikke-core-analyzer-bom-v1",
+  "kit_name": "NIKKE-DFIR-Core",
+  "core_commit": "30e734deb4433391dc587b40840c6a587209f800",
+  "collector_commit_reference": "30e734deb4433391dc587b40840c6a587209f800",
+  "files": [
+    {
+      "path": "core/Invoke-NikkeCore.ps1",
+      "blob": "46b5f1095ebfdd19b1d3eaa6fb1be1d5a70e181c",
+      "sha256": "03e339db632b06625fb5de3be863515639dd714c0b9b0f3204224ca763ed70d1"
+    },
+    {
+      "path": "parser/src/B0Case.psm1",
+      "blob": "1b068a0524d17439209ea47f95045fbc37216f99",
+      "sha256": "6d85176ea152bea4f193c6c52e42930df62c750aaa9d5dd46e641d6deee12564"
+    },
+    {
+      "path": "parser/src/B0ToAssess.psm1",
+      "blob": "d0cc81fde6f4865e7af8cdcc9ddce09add828172",
+      "sha256": "d0e59695d45c1a8e73e84768e028f15574e717a8f748e57e8b7f693662ae3257"
+    },
+    {
+      "path": "parser/src/LauncherLogs.psm1",
+      "blob": "8a46ed5aa43ec8b9417f52aff1d0b10410c4bc78",
+      "sha256": "f7ad2640338edb8af48c45ac2ed40c8bc09264f41a4b8d9e3e2715a76a566a4c"
+    },
+    {
+      "path": "parser/src/CodeCache.psm1",
+      "blob": "446e578ad066e242c45a91022a084c4c090449ad",
+      "sha256": "39c306aba8748c3a4e35815f9b90ba6a9bcc3fbd2e7e59c0161ca4f6810f6d1e"
+    },
+    {
+      "path": "parser/src/LevelDbLight.psm1",
+      "blob": "0a40775d500533a803e2f8a39a0a9156ad69307a",
+      "sha256": "7f76e3b02f3866b5e75e6e6f4f10b387cfed40d1e0c9edd2b60dc3cf190a9e78"
+    },
+    {
+      "path": "parser/src/K2FResidual.psm1",
+      "blob": "1471bdd50b2d120c67214fa1e2dc47078fbf269e",
+      "sha256": "473b0355114234cd7f6e3fea9d581d7e1c0c8adcf6b7fe3b051afa8d723e1648"
+    },
+    {
+      "path": "parser/src/TransportSecurity.psm1",
+      "blob": "6f550232bede45a8eefa6624dbff8a473b5cdfd0",
+      "sha256": "02d384e0aa550919cda475362f28402820d7dbfdbf4a135cb41a207e9ce33288"
+    },
+    {
+      "path": "assess/src/Assess.psm1",
+      "blob": "d527313963e95e76bb0bfbdc0e22936567939b60",
+      "sha256": "7e9982948ab275153ac43c2f6ecc4934e72944d8ba3e7784958887aeaa7da02b"
+    },
+    {
+      "path": "assess/src/AssessJson.psm1",
+      "blob": "82da505a34295b502a9e1d417b52bc17cbc1a867",
+      "sha256": "231ae408babdcfcc681340cde3db60f2fc9e7c7c81fa087da2a8b4f59317bcc9"
+    },
+    {
+      "path": "assess/config/ioc-ledger.json",
+      "blob": "ea9f194eb5f5343a2a872ecb905368b56edeefb4",
+      "sha256": "f4d800f9f52edd52ac079deb4dbe448b6d572bf2e45a3d61df1d082d90ab2f67"
+    },
+    {
+      "path": "report/src/Report.psm1",
+      "blob": "b75b0ce66906b5edc5ef1577eef6388e178937aa",
+      "sha256": "98d0d1e9c416960456d1dbb54423e1904051526291d615a300e27dfb47dcbfa1"
+    },
+    {
+      "path": "report/src/ReportOutput.psm1",
+      "blob": "f6302dcac855da57396566778bb147bca076ad48",
+      "sha256": "dcdaa66f640b2fe5f853e1142168277259288bcdab6946aa4b8cc4f9a0ec35fd"
+    }
+  ]
+}

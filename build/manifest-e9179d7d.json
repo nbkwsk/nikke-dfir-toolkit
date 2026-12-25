@@ -1,0 +1,25 @@
+{
+  "schema": "nikke-launcher-srum-kit-manifest-dev-v1",
+  "purpose": "pinned_reference",
+  "srum_commit": "e9179d7d7b3f88bb35e7b1aa7885a2e9867bf28e",
+  "note": "PM-E-021: SRUM A R4 (PM-SRUMA-RECOVERY-002-R4, accepted by the coordinator), formally fixed commit e9179d7d (release/rc1-srum-a-final). Four executables only; no SRUM A document. Not an approval id. PM-EI-GUI-UX-003 (REVIEW-ONLY candidate): e9179d7d plus ONE limited replacement, srum/Start-NikkeSrumImport.ps1 (L4) dbbed126 -> new GUI relay entry (R-01, main-engine limited exception); the other three executables are e9179d7d unchanged. PM-RC1-QUALITY-FINAL-001: the L4 entry is replaced once more (stop reason in the GUI relay); formally fixed in QF1 commit 30e734de (DEV-RC1-QF1-FIXATION-001, branch release/rc1-qf1-final); approval ids EX-RC1-20261217-QF1-SRUMA (PRODUCT) / EX-RC1-20261217-QF1-SRUMA-ACC (ACCEPTANCE).",
+  "executables": [
+    {
+      "path": "srum/Start-NikkeSrumImport.ps1",
+      "sha256": "74b10f43501839d8f6abe0ac7967befbb9ead23439378fa19d211a9b040034b5"
+    },
+    {
+      "path": "srum/NIKKE-B0-SrumPreserve.ps1",
+      "sha256": "f7340c1e4830c83f08e1b8985d2fc49ffad4a37c5a9248618b002f74736a8e18"
+    },
+    {
+      "path": "srum/analysis/NIKKE-SrumAnalysis.ps1",
+      "sha256": "0d4d4c3a2e3901f0051d6d24fbe65494ae97348bc2e97dd50115286576bedd2f"
+    },
+    {
+      "path": "srum/NIKKE-SrumResultText.ps1",
+      "sha256": "4ab59070ef31a890bdcdeaa253c5ecad9e20862ae9996082d3c78cb866f712fe"
+    }
+  ],
+  "documents": []
+}

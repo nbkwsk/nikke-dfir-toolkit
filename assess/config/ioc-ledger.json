@@ -1,0 +1,348 @@
+{
+  "ledger_schema_version": "nikke-dfir-ioc-ledger/0.1",
+  "ledger_version": "0.1.0-sprintA",
+  "status_note": "Sprint A ledger. Lists fixed check_id/finding_code pairs, the proposition each one directly supports, and the maximum evidence grade/status the Assess engine accepts for it. It is NOT a complete IOC list and holds no indicator values taken from any user's PC. No entry has been re-verified by this implementation; validation_status reflects the design document v1.3.1 only.",
+  "sources": [
+    { "source_ref": "DESIGN_V131", "provenance_source_kind": "researcher", "description": "NIKKE_DFIR_STEP1_Design_v1.3.1 (frozen); sections 1, 3, 4" },
+    { "source_ref": "OFFICIAL_NOTICE", "provenance_source_kind": "official", "url": "https://nikke-jp.com/newsdetail.html?content_id=6249009ca6d9ea4641a96fcaef3bbe077f02" },
+    { "source_ref": "MOTHERSPHERE", "provenance_source_kind": "researcher", "url": "https://gist.github.com/MotherSphere/d6c049a09ba8ac3085c51ee9df24a4e5" },
+    { "source_ref": "WORMW", "provenance_source_kind": "researcher", "url": "https://github.com/WormW/nikke_malware_analysis" },
+    { "source_ref": "SPRINGZALI", "provenance_source_kind": "community", "url": "https://github.com/SpringZali/nikke-launcher-triage/blob/main/community/INCIDENT_FORENSIC_REPORT_PUBLIC.md" },
+    { "source_ref": "MICROSOFT_DOCS", "provenance_source_kind": "microsoft", "description": "Microsoft documentation for SRUM/WFP/event semantics referenced in design section 8" }
+  ],
+  "entries": [
+    {
+      "finding_code": "HTTP_CACHE_JS_BODY_HASH_MATCH", "check_id": "P1-01", "proposition": "exposure",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "none",
+      "source_kinds": ["http_cache"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "advanced", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "container hash compared instead of decompressed body hash",
+      "note": "Decompressed response body SHA-256 equals a reported tampered JS hash. Supports exposure only, never JS execution."
+    },
+    {
+      "finding_code": "LAUNCHER_JS_NAME_ONLY", "check_id": "P1-01", "proposition": "exposure",
+      "indicator_kind": "baseline_non_ioc", "max_grade": "E1", "max_status": "suspected", "attack_specific": false, "protective_tier": "none",
+      "source_kinds": ["http_cache", "code_cache"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "normal launcher assets (e.g. FeedList) are always present",
+      "note": "Normal launcher JS file name/string only (test T01). Baseline, ignored by Assess."
+    },
+    {
+      "finding_code": "CODE_CACHE_KNOWN_NAME", "check_id": "P1-02", "proposition": "exposure",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "none",
+      "source_kinds": ["code_cache"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "file names can be created or spoofed; name alone does not prove content",
+      "note": "One of the four reported Code Cache entry names (derivation recomputed per design A03, not re-verified here). Capped at E2 even if a parser claims more (tests T03/T41)."
+    },
+    {
+      "finding_code": "CODE_CACHE_KEY_VERIFIED", "check_id": "P1-02", "proposition": "exposure",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "none",
+      "source_kinds": ["code_cache"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "unverified", "verified_at": null,
+      "expected_false_positives": "parser not yet validated against real Windows Code Cache files",
+      "note": "Valid Simple Cache header plus Loader URL/origin key. Exposure E3 candidate only; never agent_execution."
+    },
+    {
+      "finding_code": "HSTS_INSIGHTJS_COM", "check_id": "P1-03", "proposition": "exposure",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "review",
+      "source_kinds": ["hsts"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "sts_observed is the last STS header time, not first contact",
+      "note": "HSTS host key for the reported loader domain in a launcher profile."
+    },
+    {
+      "finding_code": "HSTS_INSIGHTJS_ORG", "check_id": "P1-03", "proposition": "exposure",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "review",
+      "source_kinds": ["hsts"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "unverified", "verified_at": null,
+      "expected_false_positives": "key computed by the design author; never observed on a public host",
+      "note": "HSTS host key for the .org domain. Treated as unobserved IOC (test T42 is a Parser test)."
+    },
+    {
+      "finding_code": "DNS_CACHE_IOC_DOMAIN", "check_id": "P1-03", "proposition": "exposure",
+      "indicator_kind": "ioc", "max_grade": "E1", "max_status": "suspected", "attack_specific": true, "protective_tier": "none",
+      "source_kinds": ["dns"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "current cache only; not a historical connection record",
+      "note": "IOC domain in the current DNS cache (not a hosts entry). E1 maximum per design A09."
+    },
+    {
+      "finding_code": "DNS_HOSTS_STATIC_ENTRY", "check_id": "P1-03", "proposition": "exposure",
+      "indicator_kind": "baseline_non_ioc", "max_grade": "E1", "max_status": "suspected", "attack_specific": false, "protective_tier": "none",
+      "source_kinds": ["dns"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "static hosts block entries (0.0.0.0 / 127.0.0.1) appear in the DNS cache",
+      "note": "hosts-file static entry for an IOC domain (test T19). Baseline, ignored by Assess."
+    },
+    {
+      "finding_code": "HSTS_ANALYTICS_INSIGHTJS_COM", "check_id": "P1-03", "proposition": "c2_contact",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "review",
+      "source_kinds": ["hsts"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "HTTPS response received by the launcher browser; not RAT start, C2 auth or upload",
+      "note": "HSTS key for the analytics subdomain. Supports the later-contact hypothesis only; never c2_contact=observed (tests T58)."
+    },
+    {
+      "finding_code": "C2_TRAFFIC_RECORD_DIRECT", "check_id": "P4-03", "proposition": "c2_contact",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["external", "eventlog"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "advanced", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "shared hosting IPs; IP alone is not malicious",
+      "note": "Existing proxy/EDR/packet record of traffic to a reported C2 endpoint with process and time."
+    },
+    {
+      "finding_code": "WFP_CONNECTION_ALLOWED_IOC_IP", "check_id": "P4-03", "proposition": "c2_contact",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "review",
+      "source_kinds": ["eventlog"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "advanced", "provenance_source_kind": "microsoft", "source_refs": ["DESIGN_V131", "MICROSOFT_DOCS"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "WFP allow shows a permitted connection, not bytes or content",
+      "note": "Security 5156 allow to a reported IP. Never sufficient for X3."
+    },
+    {
+      "finding_code": "TINYGET_BUNDLE_REQUEST_ONLY", "check_id": "P2-01", "proposition": "payload_download",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "review",
+      "source_kinds": ["launcher_log"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "AddTask is a request, not a completed download",
+      "note": "tinyget AddTask for the insight.bundle URL without a matched success."
+    },
+    {
+      "finding_code": "TINYGET_BUNDLE_DOWNLOAD_SUCCESS", "check_id": "P2-01", "proposition": "payload_download",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["launcher_log"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "unverified", "verified_at": null,
+      "expected_false_positives": "task identifier format not yet verified on real logs",
+      "note": "Request matched to success (result=0, non-zero total). Download is not execution."
+    },
+    {
+      "finding_code": "PAYLOAD_KNOWN_HASH", "check_id": "P2-04", "proposition": "payload_download",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["launcher_log", "filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "WORMW"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "other builds exist; a hash mismatch is not a negative",
+      "note": "Reported LuaJIT payload SHA-256 match. Supports payload_download only."
+    },
+    {
+      "finding_code": "LUAJIT_MAGIC_ONLY", "check_id": "P2-04", "proposition": "payload_download",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "review",
+      "source_kinds": ["launcher_log", "filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "LuaJIT bytecode magic without a known hash may be another build",
+      "note": "LuaJIT magic in a tinyget log area without a hash match."
+    },
+    {
+      "finding_code": "K2F_AGENT_STATE_RAW_STRING", "check_id": "P2-03", "proposition": "agent_stage_reached",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["leveldb"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "string fragment without verified key structure",
+      "note": "Raw k2f.agent.state bytes only. E2/suspected."
+    },
+    {
+      "finding_code": "K2F_AGENT_STATE_KEY_VALID", "check_id": "P2-03", "proposition": "agent_stage_reached",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["leveldb"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "unverified", "verified_at": null,
+      "expected_false_positives": "origin not yet confirmed on preserved copies (Y-03); capped at E2 while coverage_reason=origin_unverified",
+      "note": "Key prefix, origin, separator and encoding marker consistent. agent_stage_reached only; never agent_execution."
+    },
+    {
+      "finding_code": "K2F_CHAN_REGISTERED", "check_id": "P2-02", "proposition": "agent_execution",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["launcher_log"], "allowed_execution_details": ["unknown", "initialization_observed"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "none known for the exact token; generic launcher lines are not used",
+      "note": "debug.log k2f_chan registered: initialization of agent execution (E4). Not full start or command execution."
+    },
+    {
+      "finding_code": "AGENT_STARTED_SAME_SESSION", "check_id": "P2-02", "proposition": "agent_execution",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["launcher_log"], "allowed_execution_details": ["unknown", "agent_started_observed"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "must be in the same session as registered",
+      "note": "agent started as in the same session as registered."
+    },
+    {
+      "finding_code": "STARTUP_FAILED_EIO_SAME_SESSION", "check_id": "P2-02", "proposition": "agent_execution",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["launcher_log"], "allowed_execution_details": ["unknown", "started_failed_reported"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "must follow registered in the same session",
+      "note": "registered followed by startup failed EIO in the same session, no started line."
+    },
+    {
+      "finding_code": "HKCU_COM_POINTS_TO_SUSPICIOUS_DLL", "check_id": "P3-01", "proposition": "persistence_install",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["registry"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "registered", "dll_present"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "HKLM wpc.dll registration is likely normal",
+      "note": "Target CLSID InprocServer32 in HKCU/HKU points to a 64-hex PlatformExperienceHelper DLL that exists."
+    },
+    {
+      "finding_code": "PEH_64HEX_DLL_PRESENT", "check_id": "P3-02", "proposition": "persistence_install",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "dll_present"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "path pattern alone is not a known-sample match",
+      "note": "platform_experience_helper.dll under a 64-hex folder, referenced by the target CLSID."
+    },
+    {
+      "finding_code": "PEH_64HEX_DLL_KNOWN_HASH", "check_id": "P3-02", "proposition": "persistence_install",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "dll_present"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "WORMW"],
+      "validation_status": "unverified", "verified_at": null,
+      "expected_false_positives": "sample hash still needs original-sample confirmation (design section 8)",
+      "note": "DLL hash equals a reported sample. Installation only; load is a separate proposition."
+    },
+    {
+      "finding_code": "CHROME_PEH_FOLDER_ONLY", "check_id": "P3-02", "proposition": "persistence_install",
+      "indicator_kind": "baseline_non_ioc", "max_grade": "E1", "max_status": "suspected", "attack_specific": false, "protective_tier": "none",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "legitimate Chrome PlatformExperienceHelper folder/exe",
+      "note": "Legitimate Chrome folder only (test T14). Baseline, ignored by Assess."
+    },
+    {
+      "finding_code": "COM_CLSID_DEFAULT_EMPTY", "check_id": "P3-03", "proposition": "cleanup",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["registry"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "cleanup_possible"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "other software or manual action can leave the same empty key",
+      "note": "Target CLSID key with empty default value. cleanup=suspected only; never past persistence or RAT execution alone (T15/T46/T60)."
+    },
+    {
+      "finding_code": "DLL_OLD_REMNANT", "check_id": "P3-03", "proposition": "cleanup",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "cleanup_possible"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "manual or product cleanup",
+      "note": ".dll.old / old-clsid.txt remnant alone."
+    },
+    {
+      "finding_code": "COM_REMNANTS_CORRELATED", "check_id": "P3-03", "proposition": "persistence_install",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "suspected", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["registry", "filesystem", "usn"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "cleanup_possible"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "correlation must be independent (CLSID, same-path remnant, attack time or other IOC)",
+      "note": "Empty CLSID plus correlated remnants: past persistence_install=suspected at most (design 4.2 rule 6)."
+    },
+    {
+      "finding_code": "DLL_LOAD_EVENT_RELIABLE", "check_id": "P3-04", "proposition": "persistence_load",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["eventlog", "external"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "load_observed"],
+      "analysis_scope": "advanced", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "requires a trustworthy pre-existing module-load record",
+      "note": "Existing reliable record of the DLL being loaded."
+    },
+    {
+      "finding_code": "K2F_BCREDS_NAME_IN_TARGET_TEMP", "check_id": "P4-01", "proposition": "collection",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131", "MOTHERSPHERE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "name match without time/provenance verification",
+      "note": "k2f-bcreds-* name match in the target SID Temp only. collection=suspected; never X2 (T52/T61)."
+    },
+    {
+      "finding_code": "K2F_BCREDS_VERIFIED_TEMP", "check_id": "P4-01", "proposition": "collection",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "requires full regex, valid Unix seconds, time correlation and an attack-specific precursor",
+      "note": "Verified collection artifact (design 4.2 rule 2). collection=probable."
+    },
+    {
+      "finding_code": "K2F_BCREDS_USN_RECORD", "check_id": "P4-01", "proposition": "collection",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["usn"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "advanced", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "USN records changes, not reads or transfers",
+      "note": "USN create/rename record of a unique k2f-bcreds name correlated in time."
+    },
+    {
+      "finding_code": "K2F_BCREDS_NAME_OUTSIDE_TEMP", "check_id": "P4-01", "proposition": "collection",
+      "indicator_kind": "baseline_non_ioc", "max_grade": "E1", "max_status": "suspected", "attack_specific": false, "protective_tier": "none",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "lookalike name in an unrelated folder",
+      "note": "k2f-bcreds-like name outside the target SID Temp (test T48). Baseline, ignored by Assess."
+    },
+    {
+      "finding_code": "K2F_SCREEN_OR_KEYSCAN_NAME_IN_TARGET_TEMP", "check_id": "P4-02", "proposition": "collection",
+      "indicator_kind": "ioc", "max_grade": "E2", "max_status": "suspected", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "core", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "name match only",
+      "note": "k2f_screen_* / k2f-keyscan-* name in the target SID Temp only."
+    },
+    {
+      "finding_code": "SRUM_BYTES_SENT_ANOMALY", "check_id": "P4-04", "proposition": "upload_observed",
+      "indicator_kind": "ioc", "max_grade": "E1", "max_status": "suspected", "attack_specific": false, "protective_tier": "none",
+      "source_kinds": ["external"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "deferred", "provenance_source_kind": "microsoft", "source_refs": ["DESIGN_V131", "MICROSOFT_DOCS"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "aggregate volume without destination or content",
+      "note": "SRUM sent-bytes increase. Design range E1-E2; capped at E1 here (errata E-05). Never X3 (T33)."
+    },
+    {
+      "finding_code": "UPLOAD_RECORD_DESTINATION_IDENTIFIED", "check_id": "P4-06", "proposition": "upload_observed",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["external"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "advanced", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "must identify destination and send action and correlate time and process/session",
+      "note": "Implementation-added check_id (not in design section 1 matrix; errata E-04). Existing proxy/EDR/packet upload record. Never yields X3 in this version: X3 is fail-closed until a host/SID/time/process-session/event correlation model is approved (A-01, errata E-04). check_id or implied_by matches are not correlation."
+    },
+    {
+      "finding_code": "EXFIL_CONTENT_RELIABLE_RECORD", "check_id": "P4-07", "proposition": "exfiltration_content",
+      "indicator_kind": "ioc", "max_grade": "E4", "max_status": "observed", "attack_specific": true, "protective_tier": "high",
+      "source_kinds": ["external"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown"],
+      "analysis_scope": "advanced", "provenance_source_kind": "researcher", "source_refs": ["DESIGN_V131"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "requires trustworthy packet/body or receiver-side record",
+      "note": "Implementation-added check_id (errata E-04). Actual sent content identified. Not reachable by Core."
+    },
+    {
+      "finding_code": "OFFICIAL_CLEANUP_HISTORY", "check_id": "P5-02", "proposition": "cleanup",
+      "indicator_kind": "ioc", "max_grade": "E3", "max_status": "probable", "attack_specific": false, "protective_tier": "none",
+      "source_kinds": ["launcher_log", "eventlog", "filesystem"], "allowed_execution_details": ["unknown"], "allowed_persistence_details": ["unknown", "cleanup_possible"],
+      "analysis_scope": "core", "provenance_source_kind": "official", "source_refs": ["DESIGN_V131", "OFFICIAL_NOTICE"],
+      "validation_status": "reported", "verified_at": null,
+      "expected_false_positives": "official update removing logs or DLLs",
+      "note": "Official update/removal history. Not attack-specific cleanup; never a reason for X0 (T31)."
+    }
+  ]
+}

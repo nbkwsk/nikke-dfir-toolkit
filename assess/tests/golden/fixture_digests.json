@@ -1,0 +1,15 @@
+{
+  "description": "SHA-256 of the canonical JSON (SchemaCheck.ps1 ConvertTo-CanonicalJson) of Invoke-NikkeAssess output for each tests/fixtures/*.json, read through the product JSON path (ConvertFrom-NikkeAssessJson). Generated on Windows PowerShell 5.1.19041 x64 (first 4 on 2026-11-07, 5 boundary fixtures added 2026-11-08 by the adversarial review; the first 4 digests were unchanged). PowerShell 7 must produce the same digests (ENG-X01). Refresh only for an intentional output change: Test-Assess.ps1 -PrintDigests. Refreshed 2026-11-08 for the intentional input 0.2 output change (output schema 0.2: input_schema_version, input_evidence_grade / input_proposition_status / evidence_integrity per finding; x0_*, x2, x4 fixtures moved to input 0.2 per U-1; 0.1 fixtures gain CASE_INTEGRITY_NOT_PROVIDED and NOTE_INTEGRITY_NOT_VERIFIED_V01). Previous digests: engine 0.1.0-sprintA in git history. Refreshed 2026-11-17 for the intentional engine version change 0.2.0-input02 -> 0.2.1-p2b (CR-A-15): the canonical outputs differ only in the engine_version string (verified per fixture against the previous engine; P2-b / P2B-R01 / P2B-R02 change no fixture output). Previous digests: engine 0.2.0-input02 at commit 5cfa86fe. Refreshed 2026-12-05 for D-01 (PM-UX-TEXT-001-R-FINAL): the fixed text of NOTE_CREDENTIALS_MAY_BE_EXPOSED changed (code, assignment, order and engine_version unchanged); x1 / x2 / x4 outputs differ only in that display_notes text_ja (verified per fixture against the previous outputs), every other fixture output is identical.",
+  "engine_version": "0.2.1-p2b",
+  "digests": {
+    "x0_leveldb_compressed_nonfatal.json": "9a5d19c4fb033b2cc3a64d0fb8c6506253a0b3fac8c4b04cf39ee2753f471ade",
+    "x0_phase1_contact.json": "c6d49538d048ec06de9e4b06b4b11ef8eb4271bd88858c320fe1a73e434a1699",
+    "x1_secret_injection.json": "f7414d3b32f4515a2558277240f7143f6642ea92c3a1e8d28ad4ac4858e8e6de",
+    "x2_upload_uncorrelated.json": "c853c2a4d4534371750084ebb20c343be142914098b7ecf9da01b4d86e40bd7b",
+    "x4_exfil_content.json": "64e62305f111fc81a63aa660da2a1fa2a1a634e9a1a758a5391ccf6e9ab8871a",
+    "xu_dates_noniso.json": "1222d2d1f28e3ae3d9b8f986f9743407307b3fc5310e6b6bb49f0a5541ec3a4b",
+    "xu_findings_missing.json": "306c0304eb2d18873a398b360e492d12c439964c0914e70b70006ceb7e84662d",
+    "xu_partial_parser_error.json": "4ee60fd3e0309cc1af8a49540dc0311ef9cc18c9920b822d6f66c3b27d5f0fa3",
+    "xu_time_offset_strings.json": "d075fe3ebc065ea520b634f9a2b207cd1af4023b47821a5c2afe079f1ce2dffd"
+  }
+}

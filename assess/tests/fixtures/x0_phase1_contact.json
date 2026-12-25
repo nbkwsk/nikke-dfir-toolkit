@@ -1,0 +1,67 @@
+{
+  "description": "Synthetic. Code Cache key verified (exposure E3) + HSTS insightjs.com, full coverage. Expect X0 with Phase-1 contact stated (Y-01, T59). Input 0.2 with every integrity / collection precondition met (U-1: X0 acceptance fixtures moved from 0.1 to 0.2).",
+  "input": {
+    "schema_version": "nikke-dfir-assess-input/0.2",
+    "findings": [
+      {
+        "check_id": "P1-02", "proposition": "exposure", "finding_status": "detected",
+        "coverage_status": "complete", "coverage_reason": "none", "coverage_window": "not_applicable",
+        "evidence_grade": "E3", "proposition_status": "probable",
+        "execution_detail": "unknown", "persistence_detail": "unknown", "implied_by": [],
+        "source_kind": "code_cache", "source_id": "SID_ALIAS_01", "finding_code": "CODE_CACHE_KEY_VERIFIED",
+        "observed_time_utc": null, "time_basis": "file_metadata_utc", "evidence_integrity": "verified"
+      },
+      {
+        "check_id": "P1-03", "proposition": "exposure", "finding_status": "detected",
+        "coverage_status": "complete", "coverage_reason": "none", "coverage_window": "not_applicable",
+        "evidence_grade": "E2", "proposition_status": "suspected",
+        "execution_detail": "unknown", "persistence_detail": "unknown", "implied_by": [],
+        "source_kind": "hsts", "source_id": "SID_ALIAS_01", "finding_code": "HSTS_INSIGHTJS_COM",
+        "observed_time_utc": "2026-11-02T13:21:08Z", "time_basis": "event_utc", "evidence_integrity": "verified"
+      },
+      {
+        "check_id": "P2-03", "proposition": "agent_stage_reached", "finding_status": "not_detected",
+        "coverage_status": "complete", "coverage_reason": "none", "coverage_window": "not_applicable",
+        "evidence_grade": null, "proposition_status": "none_observed",
+        "source_kind": "leveldb", "source_id": "SID_ALIAS_01", "finding_code": "K2F_AGENT_STATE_KEY_VALID"
+      }
+    ],
+    "scope": {
+      "target_scope_status": "resolved",
+      "period_start_basis": "verified_first_launch",
+      "verified_first_use_utc": "2026-10-10T00:00:00Z",
+      "primary_log": { "coverage_status": "complete", "coverage_reason": "none", "coverage_window": "covered", "covered_from_utc": "2026-10-10T00:00:00Z" },
+      "independent_supplement": null,
+      "core_sources": {
+        "code_cache": { "coverage_status": "complete", "coverage_reason": "none" },
+        "local_storage": { "coverage_status": "complete", "coverage_reason": "none" },
+        "transport_security": { "coverage_status": "complete", "coverage_reason": "none" },
+        "temp": { "coverage_status": "complete", "coverage_reason": "none" },
+        "hkcu_com": { "coverage_status": "complete", "coverage_reason": "none" },
+        "known_dll_path": { "coverage_status": "not_applicable", "coverage_reason": "none" }
+      },
+      "deletion_attribution": ["unknown"],
+      "case_integrity": {
+        "external_case_index_hash": "match", "external_summary_hash": "match", "root_hash_status": "verified_external", "summary_status": "ok",
+        "index_syntax": "valid", "index_content": "verified", "copy_hash_failures": 0, "manifest_status": "ok", "issues_status": "ok",
+        "issues_count_consistent": true, "issue_records_invalid": 0, "issue_codes_unrecognized": 0, "collector_version_status": "known", "verified_by": "parser"
+      },
+      "collection": {
+        "aborted": false, "runtime_status": "ok",
+        "phases": { "capture_live": "completed", "profile_index": "completed", "registry": "completed", "launcher_logs": "completed", "profile_priority": "completed",
+          "event_logs": "completed", "persistence_metadata": "completed", "other_profiles": "completed", "bulk": "completed", "advanced": "completed" },
+        "options_not_run": ["other_profiles"], "budget_reached": false
+      }
+    }
+  },
+  "expect": {
+    "exfiltration_level": "X0",
+    "assessment_reason": "not_detected_within_scope",
+    "coverage_warning": false,
+    "message_code": "MSG_X0_PHASE1_CONTACT",
+    "input_rejected_count": 0,
+    "propositions": { "exposure": "probable", "agent_stage_reached": "none_observed", "agent_execution": "unknown" },
+    "recommendations_include": ["REC_X0_LIMITED_MEANING", "REC_REVIEW_PHASE1_CONTACT"],
+    "recommendations_exclude": ["REC_PROTECT_ACCOUNTS_FROM_CLEAN_DEVICE", "REC_CONSIDER_CLEAN_REINSTALL"]
+  }
+}

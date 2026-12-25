@@ -1,0 +1,80 @@
+{
+  "description": "Synthetic. A negative search that only partially completed (parser_error) while the scope claims every core source is complete. The stricter state wins: X0 is forbidden (A-04), XU/coverage_insufficient.",
+  "input": {
+    "schema_version": "nikke-dfir-assess-input/0.1",
+    "findings": [
+      {
+        "check_id": "P2-02",
+        "proposition": "agent_execution",
+        "finding_status": "not_detected",
+        "coverage_status": "partial",
+        "coverage_reason": "parser_error",
+        "coverage_window": "not_applicable",
+        "evidence_grade": null,
+        "proposition_status": "none_observed",
+        "source_kind": "launcher_log",
+        "source_id": "SID_ALIAS_01",
+        "finding_code": "K2F_CHAN_REGISTERED"
+      }
+    ],
+    "scope": {
+      "target_scope_status": "resolved",
+      "period_start_basis": "verified_install",
+      "verified_first_use_utc": "2026-10-15T03:00:00Z",
+      "primary_log": {
+        "coverage_status": "complete",
+        "coverage_reason": "none",
+        "coverage_window": "covered",
+        "covered_from_utc": "2026-10-15T03:00:00Z"
+      },
+      "independent_supplement": null,
+      "core_sources": {
+        "code_cache": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "local_storage": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "transport_security": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "temp": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "hkcu_com": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "known_dll_path": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        }
+      },
+      "deletion_attribution": [
+        "unknown"
+      ]
+    }
+  },
+  "expect": {
+    "exfiltration_level": "XU",
+    "assessment_reason": "coverage_insufficient",
+    "coverage_warning": true,
+    "message_code": "MSG_XU_COVERAGE",
+    "input_rejected_count": 0,
+    "propositions": {
+      "agent_execution": "unknown"
+    },
+    "recommendations_include": [
+      "REC_EXTEND_COVERAGE",
+      "REC_PRESERVE_EVIDENCE"
+    ],
+    "recommendations_exclude": [
+      "REC_X0_LIMITED_MEANING",
+      "REC_CONSIDER_CLEAN_REINSTALL"
+    ]
+  }
+}

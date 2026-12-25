@@ -1,0 +1,138 @@
+{
+  "description": "Synthetic. Verified collection (E3) plus an identified upload record whose correlation cannot be proven (implied_by only). X3 is fail-closed (errata E-04): X2, upload kept as its own proposition, content unknown. Boundary fixture for the PS 5.1 / 7 golden comparison. Input 0.2 with every integrity / collection precondition met and verified evidence integrity (U-1: full-coverage acceptance fixtures moved from 0.1 to 0.2).",
+  "input": {
+    "schema_version": "nikke-dfir-assess-input/0.2",
+    "findings": [
+      {
+        "check_id": "P4-01",
+        "proposition": "collection",
+        "finding_status": "detected",
+        "coverage_status": "complete",
+        "coverage_reason": "none",
+        "coverage_window": "not_applicable",
+        "evidence_grade": "E3",
+        "proposition_status": "probable",
+        "source_kind": "filesystem",
+        "source_id": "SID_ALIAS_01",
+        "finding_code": "K2F_BCREDS_VERIFIED_TEMP",
+        "observed_time_utc": "2026-10-25T01:00:00Z",
+        "time_basis": "event_utc",
+        "evidence_integrity": "verified"
+      },
+      {
+        "check_id": "P4-06",
+        "proposition": "upload_observed",
+        "finding_status": "detected",
+        "coverage_status": "complete",
+        "coverage_reason": "none",
+        "coverage_window": "not_applicable",
+        "evidence_grade": "E3",
+        "proposition_status": "probable",
+        "source_kind": "external",
+        "source_id": "SID_ALIAS_01",
+        "finding_code": "UPLOAD_RECORD_DESTINATION_IDENTIFIED",
+        "implied_by": [
+          "P4-01"
+        ],
+        "observed_time_utc": "2026-10-25T01:03:00Z",
+        "time_basis": "event_utc",
+        "evidence_integrity": "verified"
+      }
+    ],
+    "scope": {
+      "target_scope_status": "resolved",
+      "period_start_basis": "verified_install",
+      "verified_first_use_utc": "2026-10-15T03:00:00Z",
+      "primary_log": {
+        "coverage_status": "complete",
+        "coverage_reason": "none",
+        "coverage_window": "covered",
+        "covered_from_utc": "2026-10-15T03:00:00Z"
+      },
+      "independent_supplement": null,
+      "core_sources": {
+        "code_cache": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "local_storage": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "transport_security": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "temp": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "hkcu_com": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "known_dll_path": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        }
+      },
+      "deletion_attribution": [
+        "unknown"
+      ],
+      "case_integrity": {
+        "external_case_index_hash": "match",
+        "external_summary_hash": "match",
+        "root_hash_status": "verified_external",
+        "summary_status": "ok",
+        "index_syntax": "valid",
+        "index_content": "verified",
+        "copy_hash_failures": 0,
+        "manifest_status": "ok",
+        "issues_status": "ok",
+        "issues_count_consistent": true,
+        "issue_records_invalid": 0,
+        "issue_codes_unrecognized": 0,
+        "collector_version_status": "known",
+        "verified_by": "parser"
+      },
+      "collection": {
+        "aborted": false,
+        "runtime_status": "ok",
+        "phases": {
+          "capture_live": "completed",
+          "profile_index": "completed",
+          "registry": "completed",
+          "launcher_logs": "completed",
+          "profile_priority": "completed",
+          "event_logs": "completed",
+          "persistence_metadata": "completed",
+          "other_profiles": "completed",
+          "bulk": "completed",
+          "advanced": "completed"
+        },
+        "options_not_run": [],
+        "budget_reached": false
+      }
+    }
+  },
+  "expect": {
+    "exfiltration_level": "X2",
+    "assessment_reason": "evidence_present",
+    "coverage_warning": false,
+    "message_code": "MSG_X2",
+    "input_rejected_count": 0,
+    "propositions": {
+      "collection": "probable",
+      "upload_observed": "probable",
+      "exfiltration_content": "unknown",
+      "agent_execution": "suspected"
+    },
+    "recommendations_include": [
+      "REC_PROTECT_ACCOUNTS_FROM_CLEAN_DEVICE",
+      "REC_REVOKE_SESSIONS_AND_TOKENS"
+    ],
+    "recommendations_exclude": [
+      "REC_X0_LIMITED_MEANING"
+    ]
+  }
+}

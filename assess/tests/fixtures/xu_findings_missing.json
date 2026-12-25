@@ -1,0 +1,32 @@
+{
+  "description": "Synthetic. Valid scope but no findings field at all (A-02). Must not be treated as an empty result: XU/coverage_insufficient, never X0.",
+  "input": {
+    "schema_version": "nikke-dfir-assess-input/0.1",
+    "scope": {
+      "target_scope_status": "resolved",
+      "period_start_basis": "verified_install",
+      "verified_first_use_utc": "2026-10-15T03:00:00Z",
+      "primary_log": { "coverage_status": "complete", "coverage_reason": "none", "coverage_window": "covered", "covered_from_utc": "2026-10-15T03:00:00Z" },
+      "independent_supplement": null,
+      "core_sources": {
+        "code_cache": { "coverage_status": "complete", "coverage_reason": "none" },
+        "local_storage": { "coverage_status": "complete", "coverage_reason": "none" },
+        "transport_security": { "coverage_status": "complete", "coverage_reason": "none" },
+        "temp": { "coverage_status": "complete", "coverage_reason": "none" },
+        "hkcu_com": { "coverage_status": "complete", "coverage_reason": "none" },
+        "known_dll_path": { "coverage_status": "complete", "coverage_reason": "none" }
+      },
+      "deletion_attribution": ["unknown"]
+    }
+  },
+  "expect": {
+    "exfiltration_level": "XU",
+    "assessment_reason": "coverage_insufficient",
+    "coverage_warning": true,
+    "message_code": "MSG_XU_COVERAGE",
+    "input_rejected_count": 1,
+    "propositions": { "agent_execution": "unknown", "collection": "unknown" },
+    "recommendations_include": ["REC_PRESERVE_EVIDENCE", "REC_EXTEND_COVERAGE"],
+    "recommendations_exclude": ["REC_X0_LIMITED_MEANING"]
+  }
+}

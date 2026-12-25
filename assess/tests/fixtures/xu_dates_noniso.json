@@ -1,0 +1,80 @@
+{
+  "description": "Synthetic date-coercion probe (adversarial review ADV-09). verified_first_use_utc is an MS date (\"\\/Date(ms)\\/\"), which the default ConvertFrom-Json turns into a DateTime; the finding time has 8 fractional digits. Through ConvertFrom-NikkeAssessJson both stay strings and are rejected: no verified start (PERIOD_START_TIME_UNVERIFIED), time discarded, XU/coverage_insufficient on PS 5.1 and 7.",
+  "input": {
+    "schema_version": "nikke-dfir-assess-input/0.1",
+    "findings": [
+      {
+        "check_id": "P1-02",
+        "proposition": "exposure",
+        "finding_status": "detected",
+        "coverage_status": "complete",
+        "coverage_reason": "none",
+        "coverage_window": "not_applicable",
+        "evidence_grade": "E2",
+        "proposition_status": "suspected",
+        "source_kind": "code_cache",
+        "source_id": "SID_ALIAS_01",
+        "finding_code": "CODE_CACHE_KNOWN_NAME",
+        "observed_time_utc": "2026-10-25T01:02:03.12345678Z",
+        "time_basis": "event_utc"
+      }
+    ],
+    "scope": {
+      "target_scope_status": "resolved",
+      "period_start_basis": "verified_install",
+      "verified_first_use_utc": "\/Date(1760497200000)\/",
+      "primary_log": {
+        "coverage_status": "complete",
+        "coverage_reason": "none",
+        "coverage_window": "covered",
+        "covered_from_utc": "2026-09-20T00:00:00Z"
+      },
+      "independent_supplement": null,
+      "core_sources": {
+        "code_cache": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "local_storage": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "transport_security": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "temp": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "hkcu_com": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        },
+        "known_dll_path": {
+          "coverage_status": "complete",
+          "coverage_reason": "none"
+        }
+      },
+      "deletion_attribution": [
+        "unknown"
+      ]
+    }
+  },
+  "expect": {
+    "exfiltration_level": "XU",
+    "assessment_reason": "coverage_insufficient",
+    "coverage_warning": true,
+    "message_code": "MSG_XU_COVERAGE",
+    "input_rejected_count": 0,
+    "propositions": {
+      "exposure": "suspected"
+    },
+    "recommendations_include": [
+      "REC_EXTEND_COVERAGE"
+    ],
+    "recommendations_exclude": [
+      "REC_X0_LIMITED_MEANING"
+    ]
+  }
+}

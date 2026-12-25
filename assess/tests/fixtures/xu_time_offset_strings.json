@@ -1,0 +1,41 @@
+{
+  "description": "Synthetic. Timestamps with a +09:00 offset instead of Z. The engine accepts only ISO-8601 UTC 'Z' (or a UTC-kind DateTime on PS7): the finding time is discarded and the primary log cannot prove coverage, so XU/coverage_insufficient. Detects PS 5.1 / PS 7 ConvertFrom-Json date differences.",
+  "input": {
+    "schema_version": "nikke-dfir-assess-input/0.1",
+    "findings": [
+      {
+        "check_id": "P1-02", "proposition": "exposure", "finding_status": "detected",
+        "coverage_status": "complete", "coverage_reason": "none", "coverage_window": "not_applicable",
+        "evidence_grade": "E2", "proposition_status": "suspected",
+        "source_kind": "code_cache", "source_id": "SID_ALIAS_01", "finding_code": "CODE_CACHE_KNOWN_NAME",
+        "observed_time_utc": "2026-10-25T10:00:00+09:00", "time_basis": "event_utc"
+      }
+    ],
+    "scope": {
+      "target_scope_status": "resolved",
+      "period_start_basis": "verified_install",
+      "verified_first_use_utc": "2026-10-15T03:00:00Z",
+      "primary_log": { "coverage_status": "complete", "coverage_reason": "none", "coverage_window": "covered", "covered_from_utc": "2026-10-15T12:00:00+09:00" },
+      "independent_supplement": null,
+      "core_sources": {
+        "code_cache": { "coverage_status": "complete", "coverage_reason": "none" },
+        "local_storage": { "coverage_status": "complete", "coverage_reason": "none" },
+        "transport_security": { "coverage_status": "complete", "coverage_reason": "none" },
+        "temp": { "coverage_status": "complete", "coverage_reason": "none" },
+        "hkcu_com": { "coverage_status": "complete", "coverage_reason": "none" },
+        "known_dll_path": { "coverage_status": "complete", "coverage_reason": "none" }
+      },
+      "deletion_attribution": ["unknown"]
+    }
+  },
+  "expect": {
+    "exfiltration_level": "XU",
+    "assessment_reason": "coverage_insufficient",
+    "coverage_warning": true,
+    "message_code": "MSG_XU_COVERAGE",
+    "input_rejected_count": 0,
+    "propositions": { "exposure": "suspected", "agent_execution": "unknown" },
+    "recommendations_include": ["REC_EXTEND_COVERAGE", "REC_REVIEW_PHASE1_CONTACT"],
+    "recommendations_exclude": ["REC_X0_LIMITED_MEANING"]
+  }
+}
